@@ -3,1080 +3,960 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="OH FILM — Cinematic video production." />
+  <meta name="theme-color" content="#f3f4f6" />
+  <meta name="description" content="OH FILM — Film Director & Cinematic Production" />
   <title>OH FILM — Cinematic Production</title>
+
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <style>
     :root{
-      --bg:#f5f5f7;
+      --bg:#f3f4f6;
       --paper:#ffffff;
-      --ink:#0b0b0c;
-      --muted:#6e6e73;
-      --line:#d2d2d7;
-      --dark:#000;
-      --accent:#ff375f;
-      --max:1240px;
+      --ink:#111214;
+      --muted:#75777d;
+      --line:#e6e7ea;
+      --dark:#0d0e10;
+      --accent:#ff3158;
+      --radius:24px;
+      --shadow:0 10px 30px rgba(0,0,0,.045);
+      --max:820px;
       --ease:cubic-bezier(.22,1,.36,1);
     }
 
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+
+    html{
+      scroll-behavior:smooth;
+      background:var(--bg);
+    }
+
     body{
       margin:0;
-      background:var(--bg);
       color:var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-                   "Pretendard", "Segoe UI", sans-serif;
-      overflow-x:hidden;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255,255,255,.95), rgba(255,255,255,0) 34%),
+        var(--bg);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",
+                  Pretendard,"Segoe UI",sans-serif;
       -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
     }
 
     a{color:inherit;text-decoration:none}
-    img,video{display:block;width:100%}
-    button,input,textarea,select{font:inherit}
-    ::selection{background:#111;color:#fff}
+    button,input,textarea{font:inherit}
+    img,video{display:block;max-width:100%}
 
-    .container{
-      width:min(calc(100% - 40px), var(--max));
+    .shell{
+      width:min(calc(100% - 28px), var(--max));
       margin:0 auto;
     }
 
-    /* NAV */
-    .site-header{
-      position:fixed;
-      inset:0 0 auto 0;
+    /* HEADER */
+    .topbar{
+      position:sticky;
+      top:0;
       z-index:100;
-      transition:.35s ease;
-      background:rgba(0,0,0,.18);
+      background:rgba(243,244,246,.76);
       backdrop-filter:saturate(180%) blur(18px);
-      border-bottom:1px solid rgba(255,255,255,.08);
-    }
-
-    .site-header.scrolled{
-      background:rgba(255,255,255,.78);
-      border-bottom:1px solid rgba(0,0,0,.08);
-      color:#111;
+      border-bottom:1px solid rgba(17,18,20,.05);
     }
 
     .nav{
-      min-height:58px;
+      min-height:64px;
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:24px;
-      color:#fff;
+      gap:18px;
     }
 
-    .site-header.scrolled .nav{color:#111}
-
-    .logo{
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:9px;
       font-weight:800;
-      letter-spacing:-.03em;
-      font-size:19px;
+      letter-spacing:-.035em;
+      font-size:18px;
     }
 
-    .logo span{
-      display:inline-block;
+    .brand-dot{
       width:7px;
       height:7px;
-      border-radius:999px;
+      border-radius:50%;
       background:var(--accent);
-      margin-left:4px;
-      transform:translateY(-8px);
+      box-shadow:0 0 0 4px rgba(255,49,88,.08);
     }
 
     .nav-links{
       display:flex;
       align-items:center;
-      gap:28px;
-      font-size:12px;
-      letter-spacing:.04em;
-      opacity:.88;
+      gap:10px;
     }
 
-    .nav-links a{
-      position:relative;
-      padding:8px 0;
+    .nav-link{
+      padding:9px 12px;
+      border-radius:999px;
+      color:#595b61;
+      font-size:13px;
+      font-weight:650;
+      transition:.25s var(--ease);
     }
 
-    .nav-links a::after{
-      content:"";
-      position:absolute;
-      left:0;
-      right:0;
-      bottom:2px;
-      height:1px;
-      background:currentColor;
-      transform:scaleX(0);
-      transform-origin:right;
-      transition:transform .35s var(--ease);
-    }
-
-    .nav-links a:hover::after{
-      transform:scaleX(1);
-      transform-origin:left;
+    .nav-link:hover{
+      color:#111;
+      background:rgba(255,255,255,.75);
     }
 
     .nav-cta{
-      padding:9px 14px;
+      padding:10px 14px;
       border-radius:999px;
-      background:#fff;
-      color:#111;
-      font-size:12px;
-      font-weight:700;
-      transition:.25s;
-    }
-
-    .site-header.scrolled .nav-cta{
-      background:#111;
+      background:#111214;
       color:#fff;
+      font-size:12px;
+      font-weight:750;
+      transition:.25s var(--ease);
     }
 
-    .nav-cta:hover{transform:scale(1.04)}
-
-    .menu-btn{
-      display:none;
-      border:0;
-      background:transparent;
-      color:inherit;
-      font-size:12px;
-      font-weight:700;
+    .nav-cta:hover{
+      transform:translateY(-1px);
+      background:#000;
     }
 
     /* HERO */
     .hero{
-      position:relative;
-      height:140vh;
-      background:#000;
-    }
-
-    .hero-sticky{
-      position:sticky;
-      top:0;
-      height:100vh;
-      overflow:hidden;
-      display:grid;
-      place-items:center;
-    }
-
-    .hero-bg{
-      position:absolute;
-      inset:-8%;
-      background:
-        linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,.5)),
-        url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2200&q=90') center/cover;
-      transform:scale(1.08);
-      will-change:transform,filter,opacity;
-    }
-
-    .hero-vignette{
-      position:absolute;
-      inset:0;
-      background:
-        radial-gradient(circle at 50% 42%, transparent 0 35%, rgba(0,0,0,.12) 60%, rgba(0,0,0,.55) 100%);
-      pointer-events:none;
-    }
-
-    .hero-content{
-      position:relative;
-      z-index:2;
+      padding:88px 0 54px;
       text-align:center;
-      color:#fff;
-      width:min(1050px, calc(100% - 34px));
-      will-change:transform,opacity;
     }
 
-    .kicker{
-      text-transform:uppercase;
-      letter-spacing:.34em;
+    .avatar{
+      width:112px;
+      height:112px;
+      margin:0 auto 26px;
+      border-radius:31px;
+      overflow:hidden;
+      background:#111;
+      box-shadow:0 14px 40px rgba(0,0,0,.10);
+    }
+
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .eyebrow{
+      margin-bottom:12px;
+      color:#8a8c92;
       font-size:11px;
-      font-weight:650;
-      opacity:.78;
+      font-weight:700;
+      letter-spacing:.22em;
+      text-transform:uppercase;
     }
 
     .hero h1{
-      margin:18px auto 16px;
-      font-size:clamp(58px, 9.8vw, 150px);
-      line-height:.87;
-      letter-spacing:-.072em;
-      font-weight:750;
+      margin:0;
+      font-size:clamp(44px,9vw,74px);
+      line-height:.92;
+      letter-spacing:-.065em;
+      font-weight:780;
     }
 
-    .hero h1 .thin{
-      display:block;
-      font-weight:300;
-      letter-spacing:-.06em;
-    }
-
-    .hero-copy{
-      max-width:680px;
-      margin:26px auto 0;
-      font-size:clamp(17px,2vw,23px);
-      line-height:1.45;
-      color:rgba(255,255,255,.82);
+    .hero-sub{
+      margin:20px auto 0;
+      max-width:600px;
+      color:#606269;
+      font-size:clamp(17px,3vw,21px);
+      line-height:1.5;
       letter-spacing:-.02em;
     }
 
-    .hero-actions{
-      margin-top:34px;
+    .handle{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:22px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(17,18,20,.06);
+      box-shadow:0 8px 24px rgba(0,0,0,.04);
+      font-size:14px;
+      font-weight:700;
+      transition:.25s var(--ease);
+    }
+
+    .handle:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 28px rgba(0,0,0,.07);
+    }
+
+    .handle-arrow{
+      color:#8b8d92;
+    }
+
+    /* INTRO CARD */
+    .intro-card{
+      margin:6px 0 22px;
+      padding:28px;
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:var(--shadow);
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:22px;
+      align-items:center;
+    }
+
+    .intro-card h2{
+      margin:0 0 8px;
+      font-size:21px;
+      letter-spacing:-.035em;
+    }
+
+    .intro-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.65;
+      font-size:14px;
+    }
+
+    .intro-chip{
+      padding:9px 12px;
+      border-radius:999px;
+      background:#111214;
+      color:#fff;
+      font-size:11px;
+      font-weight:750;
+      white-space:nowrap;
+    }
+
+    /* SECTION */
+    .section{
+      padding:34px 0 78px;
+    }
+
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:18px;
+      padding:0 4px;
+    }
+
+    .section-head h2{
+      margin:0;
+      font-size:27px;
+      letter-spacing:-.045em;
+    }
+
+    .section-head p{
+      margin:0;
+      color:#8a8c92;
+      font-size:12px;
+    }
+
+    /* PORTFOLIO LIST */
+    .work-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .work-card{
+      position:relative;
+      display:grid;
+      grid-template-columns:104px minmax(0,1fr) 34px;
+      align-items:center;
+      gap:18px;
+      min-height:126px;
+      padding:12px 16px 12px 12px;
+      border-radius:22px;
+      background:var(--paper);
+      border:1px solid rgba(17,18,20,.055);
+      box-shadow:0 6px 20px rgba(0,0,0,.025);
+      overflow:hidden;
+      transition:
+        transform .32s var(--ease),
+        box-shadow .32s var(--ease),
+        border-color .32s ease;
+    }
+
+    .work-card:hover{
+      transform:translateY(-3px);
+      border-color:rgba(17,18,20,.09);
+      box-shadow:0 16px 34px rgba(0,0,0,.065);
+    }
+
+    .thumb{
+      position:relative;
+      width:104px;
+      height:104px;
+      border-radius:16px;
+      overflow:hidden;
+      background:#111;
+      flex:none;
+    }
+
+    .thumb img,
+    .thumb video{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center center;
+      transition:transform .5s var(--ease);
+    }
+
+    .work-card:hover .thumb img,
+    .work-card:hover .thumb video{
+      transform:scale(1.045);
+    }
+
+    .thumb-badge{
+      position:absolute;
+      left:8px;
+      bottom:8px;
+      z-index:2;
+      padding:5px 7px;
+      border-radius:999px;
+      background:rgba(0,0,0,.55);
+      color:#fff;
+      backdrop-filter:blur(10px);
+      font-size:8px;
+      font-weight:800;
+      letter-spacing:.08em;
+    }
+
+    .work-copy{
+      min-width:0;
+    }
+
+    .work-title{
+      margin:0;
+      font-size:18px;
+      line-height:1.25;
+      letter-spacing:-.032em;
+      font-weight:760;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .work-meta{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-top:8px;
+      color:#898b91;
+      font-size:12px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .meta-dot{
+      width:3px;
+      height:3px;
+      border-radius:50%;
+      background:#b8bac0;
+      flex:none;
+    }
+
+    .work-arrow{
+      width:34px;
+      height:34px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:#f4f4f5;
+      color:#4b4d53;
+      font-size:16px;
+      transition:.3s var(--ease);
+    }
+
+    .work-card:hover .work-arrow{
+      background:#111214;
+      color:#fff;
+      transform:translate(2px,-2px);
+    }
+
+    /* LOADING */
+    .loading-card{
+      min-height:126px;
+      padding:18px;
+      border-radius:22px;
+      background:rgba(255,255,255,.7);
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .loading-thumb{
+      width:104px;
+      height:104px;
+      border-radius:16px;
+      background:linear-gradient(90deg,#ececee,#f6f6f7,#ececee);
+      background-size:200% 100%;
+      animation:shimmer 1.5s infinite;
+    }
+
+    .loading-lines{
+      flex:1;
+      display:grid;
+      gap:10px;
+    }
+
+    .loading-line{
+      height:12px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#ececee,#f6f6f7,#ececee);
+      background-size:200% 100%;
+      animation:shimmer 1.5s infinite;
+    }
+
+    .loading-line.short{width:44%}
+
+    @keyframes shimmer{
+      to{background-position:-200% 0}
+    }
+
+    /* SERVICES */
+    .services{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:36px;
+    }
+
+    .service-card{
+      padding:22px;
+      min-height:178px;
+      border-radius:22px;
+      background:#111214;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .service-card small{
+      color:#9da0a7;
+      font-size:10px;
+      letter-spacing:.16em;
+    }
+
+    .service-card h3{
+      margin:14px 0 0;
+      font-size:20px;
+      letter-spacing:-.035em;
+    }
+
+    .service-card p{
+      margin:12px 0 0;
+      color:#b8bbc2;
+      font-size:12px;
+      line-height:1.55;
+    }
+
+    /* CONTACT */
+    .contact{
+      margin:0 0 72px;
+      padding:46px 30px;
+      border-radius:30px;
+      background:#fff;
+      text-align:center;
+      border:1px solid rgba(17,18,20,.05);
+      box-shadow:var(--shadow);
+    }
+
+    .contact h2{
+      margin:0;
+      font-size:clamp(30px,6vw,50px);
+      letter-spacing:-.055em;
+      line-height:1;
+    }
+
+    .contact p{
+      max-width:560px;
+      margin:18px auto 24px;
+      color:#777980;
+      font-size:14px;
+      line-height:1.65;
+    }
+
+    .contact-actions{
       display:flex;
       justify-content:center;
       gap:10px;
       flex-wrap:wrap;
     }
 
-    .pill{
+    .button{
+      padding:12px 16px;
       border-radius:999px;
-      padding:13px 20px;
       font-size:13px;
-      font-weight:700;
-      transition:.3s var(--ease);
-      border:1px solid rgba(255,255,255,.45);
+      font-weight:750;
+      transition:.25s var(--ease);
+    }
+
+    .button.dark{
+      background:#111214;
       color:#fff;
     }
 
-    .pill.white{
-      background:#fff;
-      color:#111;
-      border-color:#fff;
-    }
-
-    .pill:hover{transform:translateY(-2px) scale(1.02)}
-
-    .scroll-hint{
-      position:absolute;
-      z-index:3;
-      left:50%;
-      bottom:28px;
-      transform:translateX(-50%);
-      color:rgba(255,255,255,.6);
-      font-size:10px;
-      letter-spacing:.25em;
-      text-transform:uppercase;
-    }
-
-    /* INTRO */
-    .intro{
-      background:#fff;
-      padding:150px 0;
-    }
-
-    .intro-inner{
-      max-width:1000px;
-      margin:0 auto;
-      text-align:center;
-    }
-
-    .intro h2{
-      margin:0;
-      font-size:clamp(42px,7vw,94px);
-      line-height:.98;
-      letter-spacing:-.06em;
-      font-weight:700;
-    }
-
-    .intro h2 .muted{
-      color:#b8b8bd;
-    }
-
-    /* FEATURE SECTIONS */
-    .feature{
-      padding:150px 0;
-      overflow:hidden;
-    }
-
-    .feature.dark{
-      background:#000;
-      color:#fff;
-    }
-
-    .feature.light{
-      background:var(--bg);
+    .button.light{
+      background:#f2f2f4;
       color:#111;
     }
 
-    .feature-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:70px;
-      align-items:center;
-    }
-
-    .feature-copy .eyebrow{
-      font-size:12px;
-      text-transform:uppercase;
-      letter-spacing:.26em;
-      font-weight:700;
-      margin-bottom:20px;
-      opacity:.65;
-    }
-
-    .feature-copy h3{
-      margin:0 0 24px;
-      font-size:clamp(40px,5.7vw,78px);
-      line-height:.96;
-      letter-spacing:-.055em;
-    }
-
-    .feature-copy p{
-      max-width:560px;
-      margin:0;
-      font-size:18px;
-      line-height:1.65;
-      color:#86868b;
-      letter-spacing:-.015em;
-    }
-
-    .dark .feature-copy p{color:#a1a1a6}
-
-    .feature-media{
-      position:relative;
-      aspect-ratio:4/5;
-      border-radius:34px;
-      overflow:hidden;
-      background:#111;
-      box-shadow:0 30px 80px rgba(0,0,0,.15);
-    }
-
-    .feature-media.wide{aspect-ratio:16/11}
-
-    .feature-media img{
-      height:100%;
-      object-fit:cover;
-      transform:scale(1.08);
-      will-change:transform;
-    }
-
-    .floating-label{
-      position:absolute;
-      left:24px;
-      bottom:24px;
-      padding:10px 14px;
-      border-radius:999px;
-      backdrop-filter:blur(16px);
-      background:rgba(255,255,255,.12);
-      border:1px solid rgba(255,255,255,.22);
-      color:#fff;
-      font-size:12px;
-    }
-
-    /* SERVICES */
-    .services{
-      padding:140px 0;
-      background:#fff;
-    }
-
-    .section-title{
-      text-align:center;
-      margin-bottom:60px;
-    }
-
-    .section-title .small{
-      font-size:12px;
-      text-transform:uppercase;
-      letter-spacing:.28em;
-      color:#8b8b90;
-      font-weight:700;
-    }
-
-    .section-title h2{
-      margin:12px 0 0;
-      font-size:clamp(42px,6vw,78px);
-      letter-spacing:-.055em;
-      line-height:.98;
-    }
-
-    .service-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:16px;
-    }
-
-    .service-card{
-      min-height:390px;
-      border-radius:30px;
-      padding:30px;
-      background:#f5f5f7;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      transition:.45s var(--ease);
-      overflow:hidden;
-      position:relative;
-    }
-
-    .service-card::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,0));
-      opacity:0;
-      transition:.4s;
-    }
-
-    .service-card:hover{
-      transform:translateY(-10px);
-      box-shadow:0 30px 60px rgba(0,0,0,.08);
-    }
-
-    .service-card:hover::before{opacity:1}
-
-    .service-card > *{position:relative;z-index:2}
-
-    .service-index{
-      font-size:12px;
-      color:#86868b;
-      letter-spacing:.16em;
-    }
-
-    .service-card h4{
-      font-size:34px;
-      margin:18px 0 12px;
-      letter-spacing:-.04em;
-    }
-
-    .service-card p{
-      margin:0;
-      color:#6e6e73;
-      line-height:1.6;
-    }
-
-    .service-card .arrow{
-      width:42px;
-      height:42px;
-      border-radius:50%;
-      display:grid;
-      place-items:center;
-      background:#111;
-      color:#fff;
-      font-size:20px;
-      transition:.35s var(--ease);
-    }
-
-    .service-card:hover .arrow{
-      transform:translateX(4px) rotate(-12deg);
-    }
-
-    /* PORTFOLIO */
-    .portfolio{
-      background:#000;
-      color:#fff;
-      padding:140px 0;
-    }
-
-    .portfolio-top{
-      display:flex;
-      align-items:end;
-      justify-content:space-between;
-      gap:30px;
-      margin-bottom:46px;
-    }
-
-    .portfolio-top h2{
-      margin:0;
-      font-size:clamp(48px,7vw,90px);
-      line-height:.95;
-      letter-spacing:-.06em;
-    }
-
-    .portfolio-top p{
-      max-width:460px;
-      margin:0;
-      color:#a1a1a6;
-      font-size:16px;
-    }
-
-    .reels{
-      display:grid;
-      grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:14px;
-      align-items:start;
-    }
-
-    .reel-card{
-      position:relative !important;
-      display:block !important;
-      width:100% !important;
-      aspect-ratio:9 / 16 !important;
-      overflow:hidden !important;
-      border-radius:28px;
-      background:#151515;
-      transform:translateZ(0);
-      isolation:isolate;
-    }
-
-    .reel-card::before{
-      display:none !important;
-      content:none !important;
-    }
-
-    .reel-thumb{
-      position:absolute;
-      z-index:1;
-      inset:0;
-      width:100%;
-      height:100%;
-      background-repeat:no-repeat;
-      background-position:center center;
-      background-size:cover;
-      transform:scale(1.001);
-      transition:transform .8s var(--ease), filter .5s;
-    }
-
-    .reel-card:hover .reel-thumb{
-      transform:scale(1.06);
-      filter:brightness(.72);
-    }
-
-    .reel-info{
-      position:absolute !important;
-      z-index:3;
-      left:0;
-      right:0;
-      bottom:0;
-      padding:68px 22px 22px;
-      background:linear-gradient(
-        to bottom,
-        rgba(0,0,0,0),
-        rgba(0,0,0,.12) 20%,
-        rgba(0,0,0,.90) 100%
-      );
-      pointer-events:none;
-    }
-
-    .reel-info small{
-      display:block;
-      color:#c7c7cc;
-      letter-spacing:.13em;
-      text-transform:uppercase;
-      font-size:10px;
-      font-weight:650;
-    }
-
-    .reel-info strong{
-      display:-webkit-box;
-      margin-top:7px;
-      color:#fff;
-      font-size:17px;
-      font-weight:700;
-      line-height:1.28;
-      letter-spacing:-.025em;
-      overflow:hidden;
-      -webkit-box-orient:vertical;
-      -webkit-line-clamp:2;
-    }
-
-    .instagram-note{
-      margin-top:28px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:20px;
-      color:#a1a1a6;
-      font-size:13px;
-    }
-
-    .instagram-note b{color:#fff}
-
-    /* CONTACT */
-    .contact{
-      min-height:78vh;
-      display:grid;
-      place-items:center;
-      background:#f5f5f7;
-      padding:140px 0;
-      text-align:center;
-    }
-
-    .contact h2{
-      margin:0;
-      font-size:clamp(52px,8vw,112px);
-      line-height:.9;
-      letter-spacing:-.07em;
-    }
-
-    .contact p{
-      max-width:620px;
-      margin:28px auto 34px;
-      color:#6e6e73;
-      font-size:18px;
-    }
-
-    .contact-cta{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      background:#0071e3;
-      color:#fff;
-      padding:15px 22px;
-      border-radius:999px;
-      font-size:14px;
-      font-weight:700;
-      transition:.3s var(--ease);
-    }
-
-    .contact-cta:hover{
-      transform:scale(1.04);
-      background:#0077ed;
+    .button:hover{
+      transform:translateY(-2px);
     }
 
     /* FOOTER */
     footer{
-      padding:28px 0 36px;
-      background:#f5f5f7;
-      border-top:1px solid #d2d2d7;
-      color:#6e6e73;
-      font-size:12px;
+      padding:0 0 42px;
+      color:#9a9ca2;
+      font-size:11px;
+      text-align:center;
     }
 
-    .footer-row{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:18px;
-      flex-wrap:wrap;
-    }
-
-    /* REVEAL MOTION */
-    .reveal{
+    .fade-up{
       opacity:0;
-      transform:translateY(56px) scale(.985);
-      transition:
-        opacity 1s var(--ease),
-        transform 1s var(--ease);
-      will-change:opacity,transform;
+      transform:translateY(22px);
+      animation:fadeUp .8s var(--ease) forwards;
     }
 
-    .reveal.in{
-      opacity:1;
-      transform:translateY(0) scale(1);
+    .fade-up.delay-1{animation-delay:.08s}
+    .fade-up.delay-2{animation-delay:.16s}
+    .fade-up.delay-3{animation-delay:.24s}
+
+    @keyframes fadeUp{
+      to{opacity:1;transform:none}
     }
 
-    .stagger > *{
-      opacity:0;
-      transform:translateY(40px);
-      transition:
-        opacity .8s var(--ease),
-        transform .8s var(--ease);
+    @media (max-width:700px){
+      .shell{width:min(calc(100% - 20px), var(--max))}
+
+      .nav{
+        min-height:58px;
+      }
+
+      .nav-links .nav-link{display:none}
+
+      .hero{
+        padding:62px 0 38px;
+      }
+
+      .avatar{
+        width:96px;
+        height:96px;
+        border-radius:28px;
+      }
+
+      .intro-card{
+        grid-template-columns:1fr;
+        gap:14px;
+      }
+
+      .intro-chip{
+        width:max-content;
+      }
+
+      .section{
+        padding-top:24px;
+      }
+
+      .work-card{
+        grid-template-columns:84px minmax(0,1fr) 28px;
+        min-height:104px;
+        gap:14px;
+        padding:10px 12px 10px 10px;
+        border-radius:20px;
+      }
+
+      .thumb{
+        width:84px;
+        height:84px;
+        border-radius:14px;
+      }
+
+      .work-title{
+        font-size:16px;
+      }
+
+      .work-meta{
+        font-size:11px;
+      }
+
+      .work-arrow{
+        width:28px;
+        height:28px;
+        font-size:14px;
+      }
+
+      .loading-card{
+        min-height:104px;
+      }
+
+      .loading-thumb{
+        width:84px;
+        height:84px;
+      }
+
+      .services{
+        grid-template-columns:1fr;
+      }
+
+      .service-card{
+        min-height:150px;
+      }
+
+      .contact{
+        margin-bottom:44px;
+        padding:38px 22px;
+      }
     }
 
-    .stagger.in > *{opacity:1;transform:none}
-    .stagger.in > *:nth-child(1){transition-delay:.05s}
-    .stagger.in > *:nth-child(2){transition-delay:.13s}
-    .stagger.in > *:nth-child(3){transition-delay:.21s}
-    .stagger.in > *:nth-child(4){transition-delay:.29s}
-
-    @media (prefers-reduced-motion: reduce){
+    @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{
         animation-duration:.01ms!important;
         animation-iteration-count:1!important;
         transition-duration:.01ms!important;
         scroll-behavior:auto!important;
       }
-      .reveal,.stagger>*{opacity:1!important;transform:none!important}
-    }
-
-    @media (max-width:980px){
-      .feature-grid{grid-template-columns:1fr;gap:38px}
-      .service-grid{grid-template-columns:1fr}
-      .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .portfolio-top{display:block}
-      .portfolio-top p{margin-top:18px}
-    }
-
-    @media (max-width:760px){
-      .container{width:min(calc(100% - 24px), var(--max))}
-      .nav-links{
-        display:none;
-        position:absolute;
-        top:58px;
-        left:0;right:0;
-        padding:18px 24px 24px;
-        background:rgba(0,0,0,.92);
-        color:#fff;
-        flex-direction:column;
-        align-items:flex-start;
-      }
-      .site-header.scrolled .nav-links{
-        background:rgba(255,255,255,.97);
-        color:#111;
-      }
-      .nav-links.open{display:flex}
-      .nav-cta{display:none}
-      .menu-btn{display:block}
-      .hero{height:125vh}
-      .intro,.feature,.services,.portfolio,.contact{padding-top:100px;padding-bottom:100px}
-      .feature-media{border-radius:24px}
-      .service-card{min-height:320px;border-radius:24px}
-      .reels{gap:10px}
-      .reel-card{border-radius:20px}
     }
   </style>
 </head>
+
 <body>
 
-  <header class="site-header" id="siteHeader">
-    <div class="container nav">
-      <a href="#home" class="logo">OH FILM<span></span></a>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="brand" href="#top">
+      <span>OH FILM</span>
+      <span class="brand-dot"></span>
+    </a>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Service</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
+    <nav class="nav-links">
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#services">Services</a>
       <a class="nav-cta" href="#contact">Project Inquiry</a>
-      <button class="menu-btn" id="menuBtn">MENU</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero shell">
+    <div class="avatar fade-up">
+      <img src="/favicon-192.png" alt="OH FILM logo">
     </div>
-  </header>
 
-  <main id="home">
+    <div class="eyebrow fade-up delay-1">CINEMATIC PRODUCTION</div>
 
-    <section class="hero" id="hero">
-      <div class="hero-sticky">
-        <div class="hero-bg" id="heroBg"></div>
-        <div class="hero-vignette"></div>
+    <h1 class="fade-up delay-1">OH FILM</h1>
 
-        <div class="hero-content" id="heroContent">
-          <div class="kicker">CINEMATIC PRODUCTION STUDIO</div>
-          <h1>
-            OH FILM
-            <span class="thin">Every frame matters.</span>
-          </h1>
-          <p class="hero-copy">
-            자동차, 브랜드, 라이프스타일, 숏폼까지.
-            감각적인 움직임과 선명한 무드로 이야기를 영상으로 만듭니다.
-          </p>
+    <p class="hero-sub fade-up delay-2">
+      Film Director & Cinematic Production<br>
+      브랜드와 사람, 자동차의 분위기를 영상으로 기록합니다.
+    </p>
 
-          <div class="hero-actions">
-            <a class="pill white" href="#portfolio">Watch our work</a>
-            <a class="pill" href="#contact">Start a project</a>
-          </div>
-        </div>
+    <a class="handle fade-up delay-3"
+       href="https://www.instagram.com/oh._.film/"
+       target="_blank"
+       rel="noopener">
+      @oh._.film
+      <span class="handle-arrow">↗</span>
+    </a>
+  </section>
 
-        <div class="scroll-hint">Scroll to explore</div>
-      </div>
-    </section>
-
-    <section class="intro">
-      <div class="container intro-inner reveal">
-        <h2>
-          우리는 영상을 찍는 게 아니라,
-          <span class="muted">분위기를 설계합니다.</span>
-        </h2>
-      </div>
-    </section>
-
-    <section class="feature dark" id="about">
-      <div class="container feature-grid">
-        <div class="feature-copy reveal">
-          <div class="eyebrow">01 / OH FILM</div>
-          <h3>Simple.<br>Focused.<br>Cinematic.</h3>
-          <p>
-            OH FILM은 장면 하나하나의 빛, 움직임, 사운드, 색을 정리해
-            브랜드의 분위기와 사람의 감정을 가장 짧고 강하게 전달하는
-            영상 프로덕션을 지향합니다.
-          </p>
-        </div>
-
-        <div class="feature-media reveal">
-          <img class="parallax-img"
-               src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=90"
-               alt="OH FILM production">
-          <div class="floating-label">10-bit · Log · Cinematic workflow</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="feature light">
-      <div class="container feature-grid">
-        <div class="feature-media wide reveal">
-          <img class="parallax-img"
-               src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1500&q=90"
-               alt="Automotive film">
-          <div class="floating-label">Automotive / Rolling / Night</div>
-        </div>
-
-        <div class="feature-copy reveal">
-          <div class="eyebrow">02 / MOTION</div>
-          <h3>Speed becomes<br>a visual language.</h3>
-          <p>
-            차와 바이크가 가진 속도감, 반사광, 배기음, 도로의 질감을 살려
-            단순 기록이 아닌 한 편의 짧은 시네마처럼 보이게 만듭니다.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-title reveal">
-          <div class="small">What we do</div>
-          <h2>Built for visual impact.</h2>
-        </div>
-
-        <div class="service-grid stagger">
-          <article class="service-card">
-            <div>
-              <div class="service-index">01 · AUTOMOTIVE</div>
-              <h4>Car & Bike Film</h4>
-              <p>롤링샷, 짐벌, 디테일 컷, 야간 촬영 중심의 자동차·바이크 시네마틱.</p>
-            </div>
-            <div class="arrow">↗</div>
-          </article>
-
-          <article class="service-card">
-            <div>
-              <div class="service-index">02 · COMMERCIAL</div>
-              <h4>Brand Film</h4>
-              <p>제품과 브랜드의 인상을 짧고 선명하게 남기는 프로모션 및 광고 영상.</p>
-            </div>
-            <div class="arrow">↗</div>
-          </article>
-
-          <article class="service-card">
-            <div>
-              <div class="service-index">03 · SOCIAL</div>
-              <h4>Reels & Shorts</h4>
-              <p>9:16 세로형 중심의 숏폼 콘텐츠. 빠른 훅과 강한 비주얼을 전제로 설계합니다.</p>
-            </div>
-            <div class="arrow">↗</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="portfolio" id="portfolio">
-      <div class="container">
-        <div class="portfolio-top reveal">
-          <div>
-            <div class="kicker">SELECTED WORK</div>
-            <h2>Latest films.</h2>
-          </div>
-          <p>
-            <b>@1.0_life</b>에 업로드한 최신 영상이 Instagram API를 통해 자동으로 동기화됩니다.
-            모든 작업은 동일한 9:16 포트폴리오 카드로 정리됩니다.
-          </p>
-        </div>
-
-        <div class="reels stagger" id="instagramReels">
-          <div class="reel-card" style="display:grid;place-items:center;padding:24px;text-align:center;color:#a1a1a6;">
-            Instagram 최신 릴스를 불러오는 중입니다.
-          </div>
-        </div>
-
-        <div class="instagram-note">
-          <span id="instagramStatus">Instagram API 연결 대기 중</span>
-          <a href="https://www.instagram.com/1.0_life/" target="_blank" rel="noopener"><b>@1.0_life ↗</b></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="container reveal">
-        <div class="kicker" style="color:#86868b;">START A PROJECT</div>
-        <h2>Make something<br>worth watching.</h2>
+  <div class="shell">
+    <section class="intro-card">
+      <div>
+        <h2>Every frame matters.</h2>
         <p>
-          자동차 촬영, 브랜드 필름, 릴스 제작 등 프로젝트 내용을 보내주세요.
-          OH FILM의 스타일에 맞는 촬영 방향을 제안합니다.
+          자동차 · 브랜드 필름 · 인물 · 릴스/숏폼까지.
+          촬영부터 편집, 색보정까지 하나의 무드로 완성합니다.
         </p>
-        <a class="contact-cta" href="mailto:hello@ohfilm.kr">
-          프로젝트 문의하기 <span>↗</span>
-        </a>
       </div>
+      <div class="intro-chip">KOREA · 2026</div>
     </section>
+  </div>
 
-  </main>
-
-  <footer>
-    <div class="container footer-row">
-      <div>OH FILM © 2026. ALL RIGHTS RESERVED.</div>
-      <div>@1.0_life · Instagram · Korea</div>
+  <section class="section shell" id="work">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:7px;">SELECTED WORK</div>
+        <h2>Latest films.</h2>
+      </div>
+      <p>Instagram API sync</p>
     </div>
-  </footer>
+
+    <div class="work-list" id="instagramReels">
+      <div class="loading-card">
+        <div class="loading-thumb"></div>
+        <div class="loading-lines">
+          <div class="loading-line"></div>
+          <div class="loading-line short"></div>
+        </div>
+      </div>
+
+      <div class="loading-card">
+        <div class="loading-thumb"></div>
+        <div class="loading-lines">
+          <div class="loading-line"></div>
+          <div class="loading-line short"></div>
+        </div>
+      </div>
+
+      <div class="loading-card">
+        <div class="loading-thumb"></div>
+        <div class="loading-lines">
+          <div class="loading-line"></div>
+          <div class="loading-line short"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="services" id="services">
+      <article class="service-card">
+        <div>
+          <small>01 · AUTOMOTIVE</small>
+          <h3>Car & Bike Film</h3>
+          <p>롤링샷, 디테일, 야간 무드를 살린 자동차·바이크 시네마틱.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div>
+          <small>02 · COMMERCIAL</small>
+          <h3>Brand Film</h3>
+          <p>제품과 브랜드의 인상을 짧고 선명하게 남기는 프로모션 영상.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div>
+          <small>03 · SOCIAL</small>
+          <h3>Reels & Shorts</h3>
+          <p>세로형 플랫폼에 맞춘 감각적인 숏폼 콘텐츠 제작.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact shell" id="contact">
+    <div class="eyebrow">START A PROJECT</div>
+    <h2>Make something<br>worth watching.</h2>
+    <p>
+      촬영 목적, 일정, 지역, 필요한 결과물을 알려주시면
+      OH FILM 스타일에 맞춰 프로젝트 방향을 제안합니다.
+    </p>
+
+    <div class="contact-actions">
+      <a class="button dark"
+         href="https://www.instagram.com/oh._.film/"
+         target="_blank"
+         rel="noopener">
+        Instagram DM
+      </a>
+
+      <a class="button light"
+         href="mailto:hello@ohfilm.kr">
+        Email
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="shell">
+  OH FILM © 2026 · @oh._.film
+</footer>
 
 <script>
-  const header = document.getElementById('siteHeader');
-  const hero = document.getElementById('hero');
-  const heroBg = document.getElementById('heroBg');
-  const heroContent = document.getElementById('heroContent');
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
+  const feed = document.getElementById('instagramReels');
 
-  menuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
+  function cleanTitle(caption, timestamp, index) {
+    const fallback = timestamp
+      ? `Film ${new Date(timestamp).toLocaleDateString('ko-KR', {
+          year:'2-digit',
+          month:'2-digit',
+          day:'2-digit'
+        }).replace(/\.\s?/g,'.').replace(/\.$/,'')}`
+      : `OH FILM ${String(index + 1).padStart(2,'0')}`;
 
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => navLinks.classList.remove('open'));
-  });
+    if (!caption || !caption.trim()) return fallback;
 
-  const clamp = (n, min, max) => Math.min(Math.max(n, min), max);
+    const lines = caption
+      .split(/\n+/)
+      .map(v => v.trim())
+      .filter(Boolean)
+      .filter(v => !/^(#[^\s#]+\s*)+$/.test(v))
+      .filter(v => !/^(@[^\s@]+\s*)+$/.test(v))
+      .filter(v => !/^https?:\/\//i.test(v));
 
-  function onScroll(){
-    const y = window.scrollY;
-    header.classList.toggle('scrolled', y > 30);
+    let title = lines[0] || caption;
 
-    // Hero scroll choreography
-    const heroRect = hero.getBoundingClientRect();
-    const heroScrollable = hero.offsetHeight - window.innerHeight;
-    const progress = clamp((-heroRect.top) / Math.max(heroScrollable, 1), 0, 1);
+    title = title
+      .replace(/https?:\/\/\S+/gi,' ')
+      .replace(/(^|\s)#[^\s#]+/g,' ')
+      .replace(/(^|\s)@[^\s@]+/g,' ')
+      .replace(/\s+/g,' ')
+      .trim();
 
-    heroBg.style.transform = `scale(${1.08 + progress * .12}) translateY(${progress * 28}px)`;
-    heroBg.style.filter = `brightness(${1 - progress * .25})`;
-    heroContent.style.transform = `translateY(${-progress * 90}px) scale(${1 - progress * .06})`;
-    heroContent.style.opacity = 1 - progress * .9;
+    // 카드 제목처럼 너무 긴 문장은 잘라냄
+    if (title.length > 42) {
+      title = title.slice(0,42).trimEnd() + '…';
+    }
 
-    // Image parallax
-    document.querySelectorAll('.parallax-img').forEach(img => {
-      const r = img.parentElement.getBoundingClientRect();
-      const center = (r.top + r.height/2) - window.innerHeight/2;
-      const amount = clamp(center / window.innerHeight, -1, 1);
-      img.style.transform = `scale(1.08) translateY(${amount * -26}px)`;
-    });
+    return title || fallback;
   }
 
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive:true });
-  window.addEventListener('resize', onScroll);
+  function formatDate(timestamp) {
+    if (!timestamp) return 'Latest work';
 
-  // Apple-like reveal timing with IntersectionObserver
-  const revealTargets = document.querySelectorAll('.reveal, .stagger');
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold:0.16,
-    rootMargin:"0px 0px -6% 0px"
-  });
-
-  revealTargets.forEach(el => observer.observe(el));
-
-  // Instagram Reels sync
-  // 실제 Access Token은 index.html에 넣지 말고 Vercel 환경변수 + 서버리스 API에서 사용하세요.
-  async function loadInstagramReels(){
-    const reelsEl = document.getElementById('instagramReels');
-    const statusEl = document.getElementById('instagramStatus');
-
-    try{
-      const res = await fetch('/api/instagram');
-      if(!res.ok) throw new Error('Instagram API request failed');
-
-      const data = await res.json();
-      const items = Array.isArray(data.data) ? data.data : [];
-
-      if(!items.length){
-        statusEl.textContent = '표시할 Instagram 미디어가 없습니다.';
-        return;
-      }
-
-      reelsEl.innerHTML = '';
-
-      items.slice(0, 8).forEach((item, index) => {
-        const card = document.createElement('a');
-        card.className = 'reel-card';
-        card.href = item.permalink || 'https://www.instagram.com/1.0_life/';
-        card.target = '_blank';
-        card.rel = 'noopener';
-        card.style.aspectRatio = '9 / 16';
-
-        const mediaSrc = item.thumbnail_url || item.media_url || '';
-
-        // 썸네일을 <img>가 아니라 카드 전체 배경 레이어로 사용.
-        // 원본이 16:9 가로 영상이어도 카드 자체는 항상 9:16이며 중앙 크롭됨.
-        const thumb = document.createElement('div');
-        thumb.className = 'reel-thumb';
-        if (mediaSrc) {
-          thumb.style.backgroundImage = `url("${mediaSrc.replace(/"/g, '%22')}")`;
-        }
-
-        const info = document.createElement('div');
-        info.className = 'reel-info';
-
-        const small = document.createElement('small');
-        small.textContent = 'Instagram Reel';
-
-        const strong = document.createElement('strong');
-
-        // Instagram 캡션을 짧은 포트폴리오 제목으로 변환
-        const makeReelTitle = (caption, timestamp, index) => {
-          const fallback = timestamp
-            ? `Film ${new Date(timestamp).toLocaleDateString('ko-KR', {
-                year:'2-digit',
-                month:'2-digit',
-                day:'2-digit'
-              }).replace(/\.\s?/g, '.').replace(/\.$/, '')}`
-            : `OH FILM ${String(index + 1).padStart(2, '0')}`;
-
-          if (!caption || !caption.trim()) return fallback;
-
-          const rawLines = caption
-            .split(/\n+/)
-            .map(line => line.trim())
-            .filter(Boolean);
-
-          let title = rawLines.find(line =>
-            !/^(#[^\s#]+\s*)+$/.test(line) &&
-            !/^(@[^\s@]+\s*)+$/.test(line) &&
-            !/^https?:\/\//i.test(line)
-          ) || rawLines[0] || '';
-
-          title = title
-            .replace(/https?:\/\/\S+/gi, ' ')
-            .replace(/(^|\s)#[^\s#]+/g, ' ')
-            .replace(/(^|\s)@[^\s@]+/g, ' ');
-
-          title = title
-            .replace(/^[\s\-–—|·•:;,."'“”‘’()[\]{}<>]+/, '')
-            .replace(/[\s\-–—|·•:;,."'“”‘’()[\]{}<>]+$/, '')
-            .replace(/\s+/g, ' ')
-            .trim();
-
-          const firstSentence = title.split(/(?<=[.!?])\s+/)[0]?.trim();
-          if (firstSentence && firstSentence.length <= 32) {
-            title = firstSentence;
-          }
-
-          const maxLength = 30;
-          if (title.length > maxLength) {
-            title = title.slice(0, maxLength).trimEnd() + '…';
-          }
-
-          return title || fallback;
-        };
-
-        strong.textContent = makeReelTitle(
-          item.caption,
-          item.timestamp,
-          index
-        );
-
-        info.appendChild(small);
-        info.appendChild(strong);
-        card.appendChild(thumb);
-        card.appendChild(info);
-        reelsEl.appendChild(card);
+    try {
+      return new Date(timestamp).toLocaleDateString('ko-KR', {
+        year:'numeric',
+        month:'short',
+        day:'numeric'
       });
-
-      statusEl.textContent = '@1.0_life 최신 게시물을 자동으로 불러왔습니다.';
-    }catch(err){
-      console.error(err);
-      statusEl.textContent = 'Instagram 연결 전입니다. 아래 설정을 완료하면 자동 동기화됩니다.';
+    } catch {
+      return 'Latest work';
     }
   }
 
-  loadInstagramReels();
+  async function loadInstagram() {
+    try {
+      const response = await fetch('/api/instagram?v=clean-list-1');
 
+      if (!response.ok) {
+        throw new Error('Instagram API request failed');
+      }
+
+      const json = await response.json();
+      const items = Array.isArray(json.data) ? json.data : [];
+
+      if (!items.length) {
+        feed.innerHTML = `
+          <div class="loading-card">
+            <div>
+              <strong>표시할 Instagram 영상이 없습니다.</strong>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = '';
+
+      items.slice(0,8).forEach((item,index) => {
+        const card = document.createElement('a');
+        card.className = 'work-card';
+        card.href = item.permalink || 'https://www.instagram.com/oh._.film/';
+        card.target = '_blank';
+        card.rel = 'noopener';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'thumb';
+
+        const image = document.createElement('img');
+        image.src = item.thumbnail_url || item.media_url || '';
+        image.alt = cleanTitle(item.caption,item.timestamp,index);
+        image.loading = index < 3 ? 'eager' : 'lazy';
+        image.decoding = 'async';
+
+        // API 썸네일이 없을 때 실제 영상 프레임을 사용
+        image.onerror = () => {
+          image.remove();
+
+          if (!item.media_url) return;
+
+          const video = document.createElement('video');
+          video.src = item.media_url;
+          video.muted = true;
+          video.playsInline = true;
+          video.preload = 'metadata';
+
+          thumb.prepend(video);
+        };
+
+        const badge = document.createElement('div');
+        badge.className = 'thumb-badge';
+        badge.textContent = 'REEL';
+
+        thumb.appendChild(image);
+        thumb.appendChild(badge);
+
+        const copy = document.createElement('div');
+        copy.className = 'work-copy';
+
+        const title = document.createElement('h3');
+        title.className = 'work-title';
+        title.textContent = cleanTitle(item.caption,item.timestamp,index);
+
+        const meta = document.createElement('div');
+        meta.className = 'work-meta';
+
+        const source = document.createElement('span');
+        source.textContent = 'Instagram';
+
+        const dot = document.createElement('span');
+        dot.className = 'meta-dot';
+
+        const date = document.createElement('span');
+        date.textContent = formatDate(item.timestamp);
+
+        meta.appendChild(source);
+        meta.appendChild(dot);
+        meta.appendChild(date);
+
+        copy.appendChild(title);
+        copy.appendChild(meta);
+
+        const arrow = document.createElement('div');
+        arrow.className = 'work-arrow';
+        arrow.textContent = '↗';
+
+        card.appendChild(thumb);
+        card.appendChild(copy);
+        card.appendChild(arrow);
+
+        feed.appendChild(card);
+      });
+
+    } catch (error) {
+      console.error(error);
+
+      feed.innerHTML = `
+        <a class="work-card"
+           href="https://www.instagram.com/oh._.film/"
+           target="_blank"
+           rel="noopener">
+          <div class="thumb">
+            <img src="/favicon-192.png" alt="OH FILM">
+          </div>
+
+          <div class="work-copy">
+            <h3 class="work-title">@oh._.film</h3>
+            <div class="work-meta">
+              Instagram 연결을 확인해주세요.
+            </div>
+          </div>
+
+          <div class="work-arrow">↗</div>
+        </a>
+      `;
+    }
+  }
+
+  loadInstagram();
 </script>
 
 </body>
