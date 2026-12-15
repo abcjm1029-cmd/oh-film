@@ -716,10 +716,10 @@
         <div class="eyebrow" style="margin-bottom:7px;">SELECTED WORK</div>
         <h2>Latest films.</h2>
       </div>
-      <p>Instagram API sync</p>
+      <p>Instagram + YouTube sync</p>
     </div>
 
-    <div class="work-list" id="instagramReels">
+    <div class="work-list" id="portfolioFeed">
       <div class="loading-card">
         <div class="loading-thumb"></div>
         <div class="loading-lines">
@@ -796,7 +796,7 @@
       </a>
 
       <a class="button light"
-         href="mailto:hello@ohfilm.kr">
+         href="mailto:ohfilm.59@gmail.com">
         Email
       </a>
     </div>
@@ -809,9 +809,9 @@
 </footer>
 
 <script>
-  const feed = document.getElementById('instagramReels');
+  const feed = document.getElementById('portfolioFeed');
 
-  function cleanTitle(caption, timestamp, index) {
+  function cleanTitle(text, timestamp, index) {
     const fallback = timestamp
       ? `Film ${new Date(timestamp).toLocaleDateString('ko-KR', {
           year:'2-digit',
@@ -820,9 +820,9 @@
         }).replace(/\.\s?/g,'.').replace(/\.$/,'')}`
       : `OH FILM ${String(index + 1).padStart(2,'0')}`;
 
-    if (!caption || !caption.trim()) return fallback;
+    if (!text || !text.trim()) return fallback;
 
-    const lines = caption
+    const lines = text
       .split(/\n+/)
       .map(v => v.trim())
       .filter(Boolean)
@@ -830,7 +830,7 @@
       .filter(v => !/^(@[^\s@]+\s*)+$/.test(v))
       .filter(v => !/^https?:\/\//i.test(v));
 
-    let title = lines[0] || caption;
+    let title = lines[0] || text;
 
     title = title
       .replace(/https?:\/\/\S+/gi,' ')
@@ -839,9 +839,8 @@
       .replace(/\s+/g,' ')
       .trim();
 
-    // 카드 제목처럼 너무 긴 문장은 잘라냄
-    if (title.length > 42) {
-      title = title.slice(0,42).trimEnd() + '…';
+    if (title.length > 52) {
+      title = title.slice(0,52).trimEnd() + '…';
     }
 
     return title || fallback;
@@ -861,131 +860,174 @@
     }
   }
 
-  async function loadInstagram() {
-    try {
-      const response = await fetch('/api/instagram?v=clean-list-1');
+  function normalizeInstagram(item, index) {
+    return {
+      source: 'Instagram',
+      badge: 'REEL',
+      title: cleanTitle(item.caption, item.timestamp, index),
+      timestamp: item.timestamp || null,
+      thumbnail: item.thumbnail_url || item.media_url || '',
+      mediaUrl: item.media_url || '',
+      permalink: item.permalink || 'https://www.instagram.com/oh._.film/'
+    };
+  }
 
-      if (!response.ok) {
-        throw new Error('Instagram API request failed');
-      }
+  function normalizeYouTube(item, index) {
+    return {
+      source: 'YouTube',
+      badge: 'YT',
+      title: cleanTitle(item.title, item.timestamp, index),
+      timestamp: item.timestamp || null,
+      thumbnail: item.thumbnail_url || '',
+      mediaUrl: '',
+      permalink: item.permalink || 'https://www.youtube.com/channel/UCzBB1zb328-FLzZp_26kjnw'
+    };
+  }
 
-      const json = await response.json();
-      const items = Array.isArray(json.data) ? json.data : [];
+  function makeCard(item, index) {
+    const card = document.createElement('a');
+    card.className = 'work-card';
+    card.href = item.permalink;
+    card.target = '_blank';
+    card.rel = 'noopener';
 
-      if (!items.length) {
-        feed.innerHTML = `
-          <div class="loading-card">
-            <div>
-              <strong>표시할 Instagram 영상이 없습니다.</strong>
-            </div>
-          </div>
-        `;
-        return;
-      }
+    const thumb = document.createElement('div');
+    thumb.className = 'thumb';
 
-      feed.innerHTML = '';
+    if (item.thumbnail) {
+      const image = document.createElement('img');
+      image.src = item.thumbnail;
+      image.alt = item.title;
+      image.loading = index < 4 ? 'eager' : 'lazy';
+      image.decoding = 'async';
 
-      items.slice(0,8).forEach((item,index) => {
-        const card = document.createElement('a');
-        card.className = 'work-card';
-        card.href = item.permalink || 'https://www.instagram.com/oh._.film/';
-        card.target = '_blank';
-        card.rel = 'noopener';
+      image.onerror = () => {
+        image.remove();
 
-        const thumb = document.createElement('div');
-        thumb.className = 'thumb';
-
-        const image = document.createElement('img');
-        image.src = item.thumbnail_url || item.media_url || '';
-        image.alt = cleanTitle(item.caption,item.timestamp,index);
-        image.loading = index < 3 ? 'eager' : 'lazy';
-        image.decoding = 'async';
-
-        // API 썸네일이 없을 때 실제 영상 프레임을 사용
-        image.onerror = () => {
-          image.remove();
-
-          if (!item.media_url) return;
-
+        // Instagram thumbnail이 만료됐을 경우 영상 프레임으로 대체.
+        if (item.source === 'Instagram' && item.mediaUrl) {
           const video = document.createElement('video');
-          video.src = item.media_url;
+          video.src = item.mediaUrl;
           video.muted = true;
           video.playsInline = true;
           video.preload = 'metadata';
-
           thumb.prepend(video);
-        };
+        }
+      };
 
-        const badge = document.createElement('div');
-        badge.className = 'thumb-badge';
-        badge.textContent = 'REEL';
-
-        thumb.appendChild(image);
-        thumb.appendChild(badge);
-
-        const copy = document.createElement('div');
-        copy.className = 'work-copy';
-
-        const title = document.createElement('h3');
-        title.className = 'work-title';
-        title.textContent = cleanTitle(item.caption,item.timestamp,index);
-
-        const meta = document.createElement('div');
-        meta.className = 'work-meta';
-
-        const source = document.createElement('span');
-        source.textContent = 'Instagram';
-
-        const dot = document.createElement('span');
-        dot.className = 'meta-dot';
-
-        const date = document.createElement('span');
-        date.textContent = formatDate(item.timestamp);
-
-        meta.appendChild(source);
-        meta.appendChild(dot);
-        meta.appendChild(date);
-
-        copy.appendChild(title);
-        copy.appendChild(meta);
-
-        const arrow = document.createElement('div');
-        arrow.className = 'work-arrow';
-        arrow.textContent = '↗';
-
-        card.appendChild(thumb);
-        card.appendChild(copy);
-        card.appendChild(arrow);
-
-        feed.appendChild(card);
-      });
-
-    } catch (error) {
-      console.error(error);
-
-      feed.innerHTML = `
-        <a class="work-card"
-           href="https://www.instagram.com/oh._.film/"
-           target="_blank"
-           rel="noopener">
-          <div class="thumb">
-            <img src="/favicon-192.png" alt="OH FILM">
-          </div>
-
-          <div class="work-copy">
-            <h3 class="work-title">@oh._.film</h3>
-            <div class="work-meta">
-              Instagram 연결을 확인해주세요.
-            </div>
-          </div>
-
-          <div class="work-arrow">↗</div>
-        </a>
-      `;
+      thumb.appendChild(image);
     }
+
+    const badge = document.createElement('div');
+    badge.className = 'thumb-badge';
+    badge.textContent = item.badge;
+    thumb.appendChild(badge);
+
+    const copy = document.createElement('div');
+    copy.className = 'work-copy';
+
+    const title = document.createElement('h3');
+    title.className = 'work-title';
+    title.textContent = item.title;
+
+    const meta = document.createElement('div');
+    meta.className = 'work-meta';
+
+    const source = document.createElement('span');
+    source.textContent = item.source;
+
+    const dot = document.createElement('span');
+    dot.className = 'meta-dot';
+
+    const date = document.createElement('span');
+    date.textContent = formatDate(item.timestamp);
+
+    meta.appendChild(source);
+    meta.appendChild(dot);
+    meta.appendChild(date);
+
+    copy.appendChild(title);
+    copy.appendChild(meta);
+
+    const arrow = document.createElement('div');
+    arrow.className = 'work-arrow';
+    arrow.textContent = '↗';
+
+    card.appendChild(thumb);
+    card.appendChild(copy);
+    card.appendChild(arrow);
+
+    return card;
   }
 
-  loadInstagram();
+  async function fetchSource(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`${url} request failed`);
+    return response.json();
+  }
+
+  async function loadPortfolio() {
+    const [instagramResult, youtubeResult] = await Promise.allSettled([
+      fetchSource('/api/instagram?v=portfolio-2'),
+      fetchSource('/api/youtube?v=portfolio-2')
+    ]);
+
+    let items = [];
+
+    if (instagramResult.status === 'fulfilled') {
+      const data = Array.isArray(instagramResult.value.data)
+        ? instagramResult.value.data
+        : [];
+
+      items.push(
+        ...data.slice(0,8).map((item,index) => normalizeInstagram(item,index))
+      );
+    } else {
+      console.error('Instagram:', instagramResult.reason);
+    }
+
+    if (youtubeResult.status === 'fulfilled') {
+      const data = Array.isArray(youtubeResult.value.data)
+        ? youtubeResult.value.data
+        : [];
+
+      items.push(
+        ...data.slice(0,8).map((item,index) => normalizeYouTube(item,index))
+      );
+    } else {
+      console.error('YouTube:', youtubeResult.reason);
+    }
+
+    // 두 플랫폼의 작업물을 업로드 날짜순으로 한 목록에 섞음.
+    items.sort((a,b) => {
+      const aTime = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+      const bTime = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+      return bTime - aTime;
+    });
+
+    feed.innerHTML = '';
+
+    if (!items.length) {
+      feed.innerHTML = `
+        <div class="loading-card">
+          <div>
+            <strong>포트폴리오 데이터를 불러오지 못했습니다.</strong>
+            <div style="margin-top:7px;color:#898b91;font-size:12px;">
+              Instagram 또는 YouTube API 설정을 확인해주세요.
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // 화면이 과하게 길어지지 않도록 최신 12개만 표시.
+    items.slice(0,12).forEach((item,index) => {
+      feed.appendChild(makeCard(item,index));
+    });
+  }
+
+  loadPortfolio();
 </script>
 
 </body>
