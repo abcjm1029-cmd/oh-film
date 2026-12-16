@@ -688,7 +688,7 @@
       </a>
 
       <a class="handle"
-         href="https://www.youtube.com/channel/UCzBB1zb328-FLzZp_26kjnw"
+         href="https://youtube.com/playlist?list=PLRwnBNEygbmU"
          target="_blank"
          rel="noopener">
         YouTube
@@ -716,7 +716,7 @@
         <div class="eyebrow" style="margin-bottom:7px;">SELECTED WORK</div>
         <h2>Latest films.</h2>
       </div>
-      <p>Instagram + YouTube sync</p>
+      <p>Instagram + YouTube Portfolio sync</p>
     </div>
 
     <div class="work-list" id="portfolioFeed">
@@ -789,7 +789,7 @@
       </a>
 
       <a class="button light"
-         href="https://www.youtube.com/channel/UCzBB1zb328-FLzZp_26kjnw"
+         href="https://youtube.com/playlist?list=PLRwnBNEygbmU"
          target="_blank"
          rel="noopener">
         YouTube
@@ -874,13 +874,15 @@
 
   function normalizeYouTube(item, index) {
     return {
-      source: 'YouTube',
+      source: item.channel_title
+        ? `YouTube · ${item.channel_title}`
+        : 'YouTube',
       badge: 'YT',
       title: cleanTitle(item.title, item.timestamp, index),
       timestamp: item.timestamp || null,
       thumbnail: item.thumbnail_url || '',
       mediaUrl: '',
-      permalink: item.permalink || 'https://www.youtube.com/channel/UCzBB1zb328-FLzZp_26kjnw'
+      permalink: item.permalink || 'https://youtube.com/playlist?list=PLRwnBNEygbmU'
     };
   }
 
@@ -969,7 +971,7 @@
   async function loadPortfolio() {
     const [instagramResult, youtubeResult] = await Promise.allSettled([
       fetchSource('/api/instagram?v=portfolio-2'),
-      fetchSource('/api/youtube?v=portfolio-2')
+      fetchSource('/api/youtube?v=playlist-portfolio-1')
     ]);
 
     let items = [];
