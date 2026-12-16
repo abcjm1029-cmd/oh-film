@@ -885,13 +885,12 @@
         index
       ),
 
-      // 정렬은 재생목록에 추가한 날짜 기준
+      // 실제 영상 공개 날짜 기준으로 정렬
       timestamp:
-        item.added_to_playlist_at ||
+        item.video_published_at ||
         item.timestamp ||
         null,
 
-      // 화면에는 실제 영상 업로드 날짜 표시
       displayTimestamp:
         item.video_published_at ||
         item.timestamp ||
@@ -990,7 +989,7 @@
   async function loadPortfolio() {
     const [instagramResult, youtubeResult] = await Promise.allSettled([
       fetchSource('/api/instagram?v=portfolio-2'),
-      fetchSource('/api/youtube?v=playlist-portfolio-2')
+      fetchSource('/api/youtube?v=playlist-publishdate-1')
     ]);
 
     let items = [];
@@ -1019,7 +1018,7 @@
       console.error('YouTube:', youtubeResult.reason);
     }
 
-    // Instagram은 업로드 날짜, YouTube는 포트폴리오 재생목록에 추가한 날짜 기준으로 섞음.
+    // Instagram과 YouTube 모두 실제 게시/업로드 날짜 기준으로 섞음.
     items.sort((a,b) => {
       const aTime = a.timestamp ? new Date(a.timestamp).getTime() : 0;
       const bTime = b.timestamp ? new Date(b.timestamp).getTime() : 0;
