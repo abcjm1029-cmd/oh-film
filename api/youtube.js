@@ -63,11 +63,13 @@ export default async function handler(req, res) {
           id: videoId,
           title: title || "OH FILM",
           description: item?.snippet?.description || "",
-          timestamp:
-            item?.contentDetails?.videoPublishedAt ||
-            item?.snippet?.publishedAt ||
-            null,
+          // 포트폴리오 정렬 기준: 재생목록에 추가한 시점
+          timestamp: item?.snippet?.publishedAt || null,
           added_to_playlist_at: item?.snippet?.publishedAt || null,
+
+          // 화면에 보여줄 실제 영상 업로드 날짜
+          video_published_at:
+            item?.contentDetails?.videoPublishedAt || null,
           thumbnail_url: thumbnail,
           channel_title:
             item?.snippet?.videoOwnerChannelTitle ||
@@ -82,8 +84,13 @@ export default async function handler(req, res) {
       })
       .filter(Boolean)
       .sort((a, b) => {
-        const aTime = a.timestamp ? new Date(a.timestamp).getTime() : 0;
-        const bTime = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+        const aTime = a.added_to_playlist_at
+          ? new Date(a.added_to_playlist_at).getTime()
+          : 0;
+        const bTime = b.added_to_playlist_at
+          ? new Date(b.added_to_playlist_at).getTime()
+          : 0;
+
         return bTime - aTime;
       });
 
